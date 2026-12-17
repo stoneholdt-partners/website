@@ -11,7 +11,7 @@ export default function ContactPage() {
       <PageHero eyebrow="Stoneholdt Partners LLC" title="Get Your Cash Offer" lead="Thinking about selling a home or lot? Tell us a little about it and we will be in touch." />
       <div className="mx-auto max-w-xl px-5 py-16">
         <div className="frame-brass rounded-sm bg-cream-light p-6 shadow-xl ring-1 ring-navy/10 sm:p-8">
-          <OfferForm source="Contact page" />
+          <OfferForm source="Contact page" onePage />
         </div>
       </div>
     </>
