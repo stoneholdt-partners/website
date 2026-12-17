@@ -45,8 +45,10 @@ const fieldClass = (bad: boolean) =>
   }`;
 
 /** Multi-step cash-offer form. Submits to Formspree. The SMS consent box is unchecked by
- * default and never required (matches the 10DLC opt-in page). */
-export function OfferForm({ source = "Home page" }: { source?: string }) {
+ * default and never required (matches the 10DLC opt-in page).
+ * `onePage` shows every field at once, so carrier reviewers see the phone field and
+ * SMS consent box on load without clicking through steps. */
+export function OfferForm({ source = "Home page", onePage = false }: { source?: string; onePage?: boolean }) {
   const uid = useId();
   const [step, setStep] = useState(1);
   const [f, setF] = useState<Fields>(EMPTY);
@@ -98,11 +100,16 @@ export function OfferForm({ source = "Home page" }: { source?: string }) {
 
   async function submit(ev: React.FormEvent) {
     ev.preventDefault();
-    if (step < 3) return next();
-    const e = validate(3);
+    if (!onePage && step < 3) return next();
+    const e = onePage ? { ...validate(1), ...validate(2), ...validate(3) } : validate(3);
     setErrors(e);
     setFormError(null);
-    if (Object.keys(e).length) return;
+    if (Object.keys(e).length) {
+      // On one page the first error can be off screen.
+      const form = ev.currentTarget;
+      if (onePage) requestAnimationFrame(() => form.querySelector('[role="alert"]')?.scrollIntoView({ block: "center", behavior: "smooth" }));
+      return;
+    }
     if (f.honeypot) return setStatus("done"); // silently drop bots
     setStatus("sending");
     const params = new URLSearchParams(window.location.search);
@@ -155,7 +162,7 @@ export function OfferForm({ source = "Home page" }: { source?: string }) {
   return (
     <form onSubmit={submit} noValidate aria-label="Request a cash offer">
       {/* Stepper */}
-      <ol className="mb-7 flex items-center" aria-label="Progress">
+      {!onePage && <ol className="mb-7 flex items-center" aria-label="Progress">
         {STEP_LABELS.map((label, i) => {
           const n = i + 1;
           const done = n < step;
@@ -180,10 +187,10 @@ export function OfferForm({ source = "Home page" }: { source?: string }) {
             </li>
           );
         })}
-      </ol>
+      </ol>}
 
-      <div key={step} className="step-in">
-        {step === 1 && (
+      <div key={step} className={`step-in ${onePage ? "space-y-10" : ""}`}>
+        {(onePage || step === 1) && (
           <div className="space-y-6">
             <div>
               <h3 ref={headingRef} tabIndex={-1} className="display text-3xl outline-none sm:text-4xl">Where is the property?</h3>
@@ -207,7 +214,7 @@ export function OfferForm({ source = "Home page" }: { source?: string }) {
           </div>
         )}
 
-        {step === 2 && (
+        {(onePage || step === 2) && (
           <div className="space-y-6">
             <h3 ref={headingRef} tabIndex={-1} className="display text-3xl outline-none sm:text-4xl">Tell us about the sale.</h3>
             <Choice legend="When would you like to close?" name={`${uid}-time`} options={TIMELINES} value={f.timeline} onChange={(v) => set("timeline", v)} error={errors.timeline} />
@@ -215,17 +222,17 @@ export function OfferForm({ source = "Home page" }: { source?: string }) {
           </div>
         )}
 
-        {step === 3 && (
+        {(onePage || step === 3) && (
           <div className="space-y-5">
             <div>
               <h3 ref={headingRef} tabIndex={-1} className="display text-3xl outline-none sm:text-4xl">Where should we send your offer?</h3>
-              <div className="mt-3 flex items-start gap-2.5 rounded-md bg-navy/5 px-3.5 py-2.5 text-sm text-navy/80">
+              {!onePage && <div className="mt-3 flex items-start gap-2.5 rounded-md bg-navy/5 px-3.5 py-2.5 text-sm text-navy/80">
                 <PinIcon inline />
                 <span className="min-w-0 break-words">
                   <span className="font-medium">{f.address.trim()}</span>
                   <span className="text-navy/55"> &middot; {f.propertyType}</span>
                 </span>
-              </div>
+              </div>}
             </div>
             <Field id={`${uid}-name`} label="Full name" hint="First and last name, as shown on the title." error={errors.name}>
               <input id={`${uid}-name`} className={fieldClass(!!errors.name)} autoComplete="name" placeholder="First and last name" value={f.name} onChange={(e) => set("name", e.target.value)} aria-invalid={!!errors.name} />
@@ -255,12 +262,12 @@ export function OfferForm({ source = "Home page" }: { source?: string }) {
       {formError && <p role="alert" className="mt-4 rounded-md bg-brick/10 px-3.5 py-2.5 text-sm text-brick">{formError}</p>}
 
       <div className="mt-7 flex items-center gap-3">
-        {step > 1 && (
+        {!onePage && step > 1 && (
           <button type="button" onClick={() => setStep((s) => s - 1)} className="rounded-md px-4 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-navy/70 transition hover:bg-navy/5 hover:text-navy">
             Back
           </button>
         )}
-        {step < 3 ? (
+        {!onePage && step < 3 ? (
           <button key="continue" type="submit" className="flex-1 rounded-md bg-navy px-7 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-cream shadow-sm transition hover:bg-accent focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30">
             Continue
           </button>
