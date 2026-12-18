@@ -5,13 +5,13 @@ import { OfferCta } from "@/components/offer-cta";
 import { Breadcrumbs, PageHero, Section } from "@/components/ui";
 import { STATES, cityCardList } from "@/data/markets";
 
-export const metadata: Metadata = pageMeta({ title: "Markets We Buy In", description: "Stoneholdt Partners buys homes for luxury redevelopment in Washington, Maryland, Virginia, North Carolina and Florida, and in other markets by request.", path: "/markets/" });
+export const metadata: Metadata = pageMeta({ title: "Markets We Buy In", description: "Stoneholdt Partners buys homes for luxury redevelopment in Washington, the D.C. area (Maryland and Northern Virginia), North Carolina, Georgia and Florida, and in other markets by request.", path: "/markets/" });
 
 export default function MarketsPage() {
   return (
     <>
       <Breadcrumbs trail={[{ name: "Home", href: "/" }, { name: "Markets", href: "/markets/" }]} />
-      <PageHero eyebrow="Markets" title="Buying across the country" lead="We buy nationwide. These are the states where we are actively acquiring." />
+      <PageHero eyebrow="Markets" title="Buying across the country" lead="We buy nationwide. These are the markets where we are actively acquiring." />
       <Section tone="cream">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {STATES.map((s) => (
@@ -28,7 +28,7 @@ export default function MarketsPage() {
             <p className="mt-4 text-sm text-navy/75">Tell us where the property is and we will take it from there.</p>
           </Link>
         </div>
-        <p className="mt-10 max-w-2xl text-sm text-navy/70">Your state is not listed? We buy in other markets too. Request an offer and tell us where the property is.</p>
+        <p className="mt-10 max-w-2xl text-sm text-navy/70">Your area is not listed? We buy in other markets too. Request an offer and tell us where the property is.</p>
       </Section>
       <OfferCta source="Markets" />
     </>
