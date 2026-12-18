@@ -13,8 +13,11 @@ const nextConfig: NextConfig = {
       { source: "/markets/bellevue-wa", destination: "/markets/washington/", permanent: true },
       { source: "/markets/kirkland-wa", destination: "/markets/washington/", permanent: true },
       { source: "/markets/clyde-hill-wa", destination: "/markets/washington/", permanent: true },
-      { source: "/markets/bethesda-md", destination: "/markets/maryland/", permanent: true },
-      { source: "/markets/mclean-va", destination: "/markets/virginia/", permanent: true },
+      { source: "/markets/bethesda-md", destination: "/markets/dmv/", permanent: true },
+      { source: "/markets/mclean-va", destination: "/markets/dmv/", permanent: true },
+      // Maryland and Virginia are now one DMV market.
+      { source: "/markets/maryland", destination: "/markets/dmv/", permanent: true },
+      { source: "/markets/virginia", destination: "/markets/dmv/", permanent: true },
       { source: "/markets/charlotte-nc", destination: "/markets/north-carolina/", permanent: true },
       { source: "/markets/south-tampa-fl", destination: "/markets/florida/", permanent: true },
       { source: "/markets/naples-fl", destination: "/markets/florida/", permanent: true },

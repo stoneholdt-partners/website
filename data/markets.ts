@@ -1,5 +1,7 @@
 export type City = {
   name: string;
+  /** State abbreviation when it differs from the market's (multi-state markets like the DMV). */
+  abbr?: string;
   /** One-line description of the local market. */
   summary: string;
   /** Genuinely local context (keep specific; thin text hurts SEO). */
@@ -10,6 +12,10 @@ export type StateMarket = {
   slug: string;
   name: string;
   abbr: string;
+  /** Name as used mid-sentence ("in the DMV"); defaults to name. */
+  inText?: string;
+  /** States covered, for structured data; defaults to name. */
+  states?: string[];
   /** Short line for cards and meta descriptions. */
   summary: string;
   intro: string[];
@@ -60,16 +66,20 @@ export const STATES: StateMarket[] = [
     imageAlt: "Modern luxury home lit at dusk",
   },
   {
-    slug: "maryland",
-    name: "Maryland",
-    abbr: "MD",
-    summary: "Close-in Washington, D.C. suburbs, including Bethesda and Chevy Chase.",
+    slug: "dmv",
+    name: "DMV",
+    abbr: "DMV",
+    inText: "the DMV",
+    states: ["Maryland", "Virginia"],
+    summary: "Close-in D.C. suburbs in Maryland and Northern Virginia.",
     intro: [
-      "Maryland's close-in suburbs of Washington, D.C. combine high land values with a large stock of older homes. Builders are steadily replacing mid-century houses with larger new homes, and sellers benefit from that demand.",
+      "The close-in suburbs of Washington, D.C., in Maryland and Northern Virginia, combine high land values with a large stock of older homes on lots that support much larger new construction. Builders are steadily replacing mid-century houses, and sellers benefit from that demand.",
+      "Owners of long-held properties often face a choice between a major update and selling to a builder. Local rules on demolition, historic districts and new construction differ from one town or section to the next, so we look closely at each lot before making a direct, as-is offer.",
     ],
     cities: [
       {
         name: "Bethesda",
+        abbr: "MD",
         summary: "Older homes inside the Beltway on valuable lots.",
         paragraphs: [
           "Bethesda's close-in neighborhoods are full of mid-century and older homes on lots that support significantly larger new construction, a pattern that has driven steady teardown and rebuild activity for years. Proximity to Washington, D.C. keeps land values high. Sellers of dated properties, estates and even well-kept homes on strong lots often prefer a direct as-is sale to renovating and listing.",
@@ -77,27 +87,16 @@ export const STATES: StateMarket[] = [
       },
       {
         name: "Chevy Chase",
+        abbr: "MD",
         summary: "Established neighborhoods along the D.C. line.",
         paragraphs: [
           "Chevy Chase, Maryland sits directly on the Washington, D.C. line and is made up of several incorporated villages and sections, each with its own local rules on demolition and new construction. Many of the homes are older, on mature lots, and in some of the most sought-after addresses in the region. That mix of high land value and aging housing makes it a natural market for redevelopment.",
           "Because requirements can differ from one section to the next, local experience matters. We evaluate each property on its lot and location, and make a direct, as-is offer for well-kept homes as well as ones that need work.",
         ],
       },
-    ],
-    image: "/cover-photos/WA.jpg",
-    imageAlt: "Modern luxury home with glass balconies and landscaped garden",
-  },
-  {
-    slug: "virginia",
-    name: "Virginia",
-    abbr: "VA",
-    summary: "Northern Virginia redevelopment, including McLean and Arlington.",
-    intro: [
-      "Northern Virginia's established neighborhoods have large lots and substantial older homes, and new luxury construction is a common next step. Owners of long-held properties often face a choice between a major update and selling to a builder.",
-    ],
-    cities: [
       {
         name: "McLean",
+        abbr: "VA",
         summary: "Established homes on large lots, many ready for rebuild.",
         paragraphs: [
           "McLean is defined by large lots and substantial residences, with many 1950s to 1980s homes sitting on land that supports much larger new houses. We make direct as-is offers and handle the sale privately, with no listing and no showings, and with flexible closing for sellers who need time to plan a move.",
@@ -105,23 +104,56 @@ export const STATES: StateMarket[] = [
       },
       {
         name: "Arlington",
+        abbr: "VA",
         summary: "Post-war neighborhoods minutes from D.C.",
         paragraphs: [
           "Arlington's neighborhoods are dominated by post-war homes, many built in the 1940s and 1950s on modest lots, and its location minutes from Washington, D.C. keeps land values high. Neighborhoods such as Lyon Park, Cherrydale, Waverly Hills and the areas near Donaldson Run have seen steady replacement of older houses with larger new homes.",
           "Some parts of the county carry local historic designations that affect what can be changed, so each property needs a close look. We make direct as-is offers on Arlington homes, including those that are well kept, and we close on your timeline.",
         ],
       },
+      {
+        name: "Vienna",
+        abbr: "VA",
+        summary: "Older homes on generous in-town lots.",
+        paragraphs: [
+          "The Town of Vienna has a large stock of 1950s to 1970s ramblers and split-levels on lots that support much larger new homes, and builders have been replacing them steadily for years. The town reviews zoning and site plans on its own, so what can be built depends on the specific lot. We make direct as-is offers, with no repairs, no listing and no showings.",
+        ],
+      },
+      {
+        name: "Great Falls",
+        abbr: "VA",
+        summary: "Acre-plus lots and older custom homes.",
+        paragraphs: [
+          "Great Falls is known for large wooded lots, often an acre or more, and many custom homes built in the 1970s and 1980s. Owners of long-held properties often weigh a costly update against selling to a builder who values the land. We evaluate each property on its lot, setbacks and site conditions, and close on your timeline.",
+        ],
+      },
+      {
+        name: "Falls Church",
+        abbr: "VA",
+        summary: "A small, close-in city with high land values.",
+        paragraphs: [
+          "The City of Falls Church is a compact independent city between Arlington and Fairfax County, with older homes on valuable lots and strong demand for new construction. We buy Falls Church homes as-is, including estates and long-held properties, and handle the sale privately.",
+        ],
+      },
+      {
+        name: "Alexandria",
+        abbr: "VA",
+        summary: "Close-in neighborhoods outside Old Town.",
+        paragraphs: [
+          "Alexandria's close-in neighborhoods mix post-war homes with steady new construction. Parts of the city, including Old Town, are historic districts with added review for demolition, so where a home sits matters a great deal. We look closely at each property's lot and local rules before making a direct as-is offer.",
+        ],
+      },
     ],
-    image: "/cover-photos/CO.jpg",
-    imageAlt: "Modern luxury home lit at dusk",
+    image: "/cover-photos/WA.jpg",
+    imageAlt: "Modern luxury home with glass balconies and landscaped garden",
   },
   {
     slug: "north-carolina",
     name: "North Carolina",
     abbr: "NC",
-    summary: "Established Charlotte neighborhoods with strong rebuild demand.",
+    summary: "Charlotte and Raleigh: established neighborhoods with strong rebuild demand.",
     intro: [
-      "North Carolina's largest city has several established neighborhoods where older homes sit on lots that builders value for new construction. Local rules, including tree and historic overlays, vary by neighborhood, which makes experience matter.",
+      "Charlotte and Raleigh both have established, close-in neighborhoods where older homes sit on lots that builders value for new construction. Local rules, including tree, historic and conservation overlays, vary by neighborhood, which makes experience matter.",
     ],
     cities: [
       {
@@ -129,6 +161,42 @@ export const STATES: StateMarket[] = [
         summary: "Myers Park, Eastover, Dilworth and SouthPark.",
         paragraphs: [
           "Charlotte's established neighborhoods, including Myers Park, Eastover, Dilworth and SouthPark, mix older homes with newer construction, and many mid-century properties sit on lots that support a larger rebuild. We evaluate each property on its lot and location and make a direct as-is offer, so you do not have to repair, stage or list the home.",
+        ],
+      },
+      {
+        name: "Raleigh",
+        summary: "Five Points, Hayes Barton, Oberlin, Budleigh and North Hills.",
+        paragraphs: [
+          "Raleigh's inside-the-Beltline neighborhoods, including Five Points, Hayes Barton, Oberlin, Budleigh and North Hills, are full of older cottages and ranches on lots where builders are putting up larger new homes. Some streets sit in Neighborhood Conservation Overlay Districts or historic districts that shape what can be built, so each lot needs a close look.",
+          "We make direct as-is offers on Raleigh homes, whether the house is dated, needs major work or is simply more valuable as land, and we close on your timeline.",
+        ],
+      },
+    ],
+    image: "/cover-photos/CO.jpg",
+    imageAlt: "Modern luxury home lit at dusk",
+  },
+  {
+    slug: "georgia",
+    name: "Georgia",
+    abbr: "GA",
+    summary: "North Atlanta suburbs: Alpharetta and East Cobb.",
+    intro: [
+      "Atlanta's northern suburbs have strong demand for new luxury homes, and in the most established neighborhoods builders are replacing older houses on large lots. Values and rules differ street by street, so we look at each property on its own.",
+    ],
+    cities: [
+      {
+        name: "Alpharetta",
+        summary: "Downtown Alpharetta, Alpha Park and close-in streets.",
+        paragraphs: [
+          "Close-in Alpharetta, from the streets around downtown and Canton Street to Alpha Park, has many older ranches and split-levels on lots of a third of an acre or more. Walkability to downtown has made these lots some of the most sought-after in the area for new construction. We buy Alpharetta homes as-is, with no repairs, no listing and no showings.",
+        ],
+      },
+      {
+        name: "East Cobb",
+        summary: "Indian Hills, Tall Pines and established Marietta neighborhoods.",
+        paragraphs: [
+          "East Cobb's established neighborhoods, including Indian Hills, Vestavia Estates, Tall Pines and the Blackland area, combine top-rated schools with older homes on generous, wooded lots. New homes are replacing some of them, and owners of long-held properties often prefer a direct sale to a major renovation.",
+          "We evaluate each East Cobb property on its lot and street, make a direct as-is offer and close with a local closing attorney on your timeline.",
         ],
       },
     ],
@@ -217,10 +285,24 @@ export function cityListShort(s: StateMarket, max = 4) {
   return names.length <= max ? names.join(", ") : `${names.slice(0, max).join(", ")} and more`;
 }
 
-/** Compact list for preview cards: the first few cities, then "+ more". */
-export function cityCardList(s: StateMarket, max = 3) {
+/**
+ * Compact list for preview cards, kept to one line: as many cities as fit in `budget`
+ * characters, then "+ more".
+ */
+export function cityCardList(s: StateMarket, budget = 28) {
   const names = s.cities.map((c) => c.name);
-  return names.length <= max ? names.join(", ") : `${names.slice(0, max).join(", ")} + more`;
+  if (names.join(", ").length <= budget) return names.join(", ");
+  const shown = [names[0]];
+  for (const n of names.slice(1)) {
+    if ([...shown, n].join(", ").length + " + more".length > budget) break;
+    shown.push(n);
+  }
+  return `${shown.join(", ")} + more`;
+}
+
+/** The market's name as used mid-sentence ("in the DMV"). */
+export function inText(s: StateMarket) {
+  return s.inText ?? s.name;
 }
 
 export function citySlug(name: string) {
